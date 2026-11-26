@@ -5,6 +5,7 @@ default:
 # Prepare this checkout for work: dependencies, hooks, then verify.
 setup:
     @swift package resolve
+    @mise install
     @lefthook install
     @just doctor
 
@@ -22,8 +23,12 @@ doctor:
     }
     need python3 "brew install python"
     need swift "xcode-select --install"
-    need swiftformat "brew install swiftformat"
-    need swiftlint "brew install swiftlint"
+    need mise "brew install mise"
+    if missing=$(mise ls --current --missing 2>&1) && [ -z "$missing" ]; then
+        printf '  ok       swiftformat, swiftlint\n'
+    else
+        printf '  MISSING  %-12s run: mise install\n' 'pinned tools'; fail=1
+    fi
     need xcodebuild "install Xcode from the App Store"
     need lefthook "brew install lefthook"
     if [ -f "$(git rev-parse --git-path hooks/pre-commit)" ]; then
@@ -94,4 +99,4 @@ clean:
 
 [positional-arguments]
 release *args:
-    @curtains "$@"
+    @LEFTHOOK=0 curtains "$@"

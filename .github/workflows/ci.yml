@@ -30,8 +30,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
 
-      - name: Install SwiftLint
-        run: brew install swiftlint
+      - uses: jdx/mise-action@v5.2.9
 
       - name: Lint
         run: swiftlint .
