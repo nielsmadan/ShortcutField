@@ -9,7 +9,12 @@ pre-commit:
       run: swiftlint --strict {staged_files}
 
 pre-push:
+  piped: true
   commands:
     check:
-      run: just check
+      run: curtains run -- just check
+      priority: 1
+    build-docs:
+      run: curtains run -- just build-docs
+      priority: 2
 

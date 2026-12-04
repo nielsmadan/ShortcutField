@@ -28,6 +28,8 @@ just release minor    # Propose a minor bump through the same confirmation flow
 just release --dry-run # Inspect the release proposal without checks or publication
 ```
 
+`pre-commit` (via `lefthook`) auto-runs `swiftformat` + `swiftlint --strict` on staged Swift files; `pre-push` runs `just check` and `just build-docs` through `curtains run`, so pushing needs `curtains` on `PATH` and `just release` skips whatever the push already passed.
+
 Run `just lint-fix` before submitting when SwiftLint can auto-correct issues.
 
 ## Architecture
