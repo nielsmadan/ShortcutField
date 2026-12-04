@@ -536,8 +536,8 @@ Issues and pull requests are welcome.
 
 ## Releases
 
-Releases use [curtains](https://github.com/nielsmadan/curtaincall); install it first with
-`brew install nielsmadan/tap/curtaincall`. Run `just release` from a clean `main` checkout with
+Releases use [curtains](https://github.com/nielsmadan/curtaincall) 2.4 or later; install it first
+with `brew install nielsmadan/tap/curtaincall`. Run `just release` from a clean `main` checkout with
 complete history. Curtains never fetches: the fetched `origin/main` must be an ancestor of `HEAD`,
 and every `vMAJOR.MINOR.PATCH` tag must exist both locally and on origin and point to the same
 commit. It proposes a version, runs `just check` and `just build-docs`, then asks for
@@ -545,12 +545,14 @@ confirmation. Enter `y` to publish, a version or `patch`/`minor`/`major` to revi
 press Enter to cancel. The README preparation step requires Python 3.9+.
 
 `just release minor` and `just release 3.0.0` preselect an override through the same prompt.
-`just release --dry-run` reads Git state and previews without the tool check, checks, preparation
-or publication. `--yes` explicitly confirms unattended use; other nonterminal invocations fail.
-`feat` proposes a minor bump, `fix`/`perf` a patch, and breaking changes a major bump (minor during
-`0.x`). Maintenance-only changes require an explicit bump.
+`just release --dry-run` reads Git state and previews, including the changelog entry, without the
+tool check, checks, preparation or publication. `--yes` explicitly confirms unattended use; other
+nonterminal invocations fail. `feat` proposes a minor bump, `fix`/`perf` a patch, and breaking
+changes a major bump (minor during `0.x`). Maintenance-only changes require an explicit bump.
 
-After confirmation, the command updates and commits the installation version in this README,
+After confirmation, the command updates the installation version in this README and adds the
+release's entry to the top of `CHANGELOG.md` (the `feat`, `fix` and `perf` commits since the
+previous release, and breaking changes; earlier entries are never rewritten). It commits both,
 then atomically pushes `main` and its annotated tag for Swift Package Manager consumers. The
 preview counts existing local commits included in the push. `scripts/release.json` declares the
 checks and preparation. Failures preserve local changes/commits/tags for inspection; public tags
