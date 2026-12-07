@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
 
-      - uses: jdx/mise-action@v5.3.0
+      - uses: jdx/mise-action@v5.4.0
 
       - name: Install just
         run: brew install just
@@ -29,7 +29,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
 
-      - uses: jdx/mise-action@v5.3.0
+      - uses: jdx/mise-action@v5.4.0
 
       - name: Lint
         run: swiftlint .
