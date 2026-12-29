@@ -17,3 +17,7 @@ DerivedData/
 /.claude/skills/review-swift/
 /.agents/skills/review-swiftui/
 /.claude/skills/review-swiftui/
+/.agents/skills/design-workbench/
+/.claude/skills/design-workbench/
+/.agents/skills/design-review/
+/.claude/skills/design-review/
